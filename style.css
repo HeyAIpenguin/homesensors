@@ -1,0 +1,104 @@
+/* Шрифт системный намеренно: сайт смотрят с iPhone и Mac, а запросов к чужим серверам здесь быть не должно. */
+:root {
+  --bg: #fbf4f4; --ink: #1c1320; --soft: #665a69; --line: rgba(28, 19, 32, .10); --pane: rgba(255, 255, 255, .72);
+  --link: #a3420f; --glow-a: #ffd3bd; --glow-b: #f5c6d8; --glow-c: #d9d2ff; --shade: rgba(90, 40, 40, .24);
+  --good: #14a383; --ok: #d9a514; --poor: #ea7a1c; --bad: #e0453a;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #08060b; --ink: #fff; --soft: #b5abb9; --line: rgba(255, 255, 255, .12); --pane: rgba(255, 255, 255, .06);
+    --link: #ffab66; --glow-a: #7a1f3d; --glow-b: #a34a12; --glow-c: #35206a; --shade: rgba(0, 0, 0, .6);
+    --good: #3fd6b0; --ok: #ffd34d; --poor: #ff9a3c; --bad: #ff5a4d;
+  }
+}
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+body {
+  font: 400 1.0625rem/1.6 -apple-system, "SF Pro Text", Inter, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--bg);
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+h1, h2, h3 { font-family: -apple-system, "SF Pro Display", Inter, "Segoe UI", system-ui, sans-serif; line-height: 1.08; letter-spacing: -.022em; font-weight: 700; text-wrap: balance }
+h1 { font-size: clamp(2.75rem, 8vw, 5.5rem) }
+h2 { font-size: clamp(2rem, 4.6vw, 3.25rem) }
+h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.01em }
+a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; transition: opacity .16s var(--ease) }
+a:hover { opacity: .72 }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 6px }
+img { display: block; max-width: 100%; height: auto }
+.wrap { width: min(1180px, 100% - 32px); margin-inline: auto }
+.lead { font-size: clamp(1.1875rem, 2.2vw, 1.5rem); line-height: 1.4; color: var(--soft); max-width: 36ch; text-wrap: balance }
+
+/* Шапка */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; position: relative; z-index: 2 }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--ink); text-decoration: none }
+.brand img { width: 36px; height: 36px; border-radius: 9px }
+.top nav { display: flex; gap: 24px }
+.top nav a { color: var(--ink); text-decoration: none; font-size: .9375rem; padding: 8px 0 }
+
+/* Первый экран */
+.hero { position: relative; isolation: isolate }
+.hero::before {
+  content: ""; position: absolute; inset: -96px 0 -160px; z-index: -2; background:
+    radial-gradient(46% 44% at 8% 6%, var(--glow-a), transparent 100%), radial-gradient(48% 46% at 96% 24%, var(--glow-b), transparent 100%), radial-gradient(60% 46% at 46% 92%, var(--glow-c), transparent 100%);
+  -webkit-mask: linear-gradient(#000 72%, transparent); mask: linear-gradient(#000 72%, transparent);
+}
+.hero .say { padding: 64px 0 48px; display: grid; justify-items: center; text-align: center; gap: 24px }
+.soon { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 99px; border: 1px solid var(--line); background: var(--pane); font-size: .9375rem; font-weight: 500 }
+.soon i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--good) }
+.stage { position: relative; padding-bottom: 32px }
+.wave { position: absolute; left: 50%; top: 4%; width: max(100vw, 1100px); transform: translateX(-50%); z-index: -1 }
+.wave path { fill: none; stroke: url(#scale); stroke-width: 4; stroke-linecap: round }
+.wave .blur { stroke-width: 12; opacity: .55; filter: blur(12px) }
+.mac { position: relative; width: 88%; filter: drop-shadow(0 32px 56px var(--shade)) }
+.lights { position: absolute; left: .64%; top: 1.02%; width: 4.29%; display: flex; justify-content: space-between }
+.lights i { width: 23%; aspect-ratio: 1; border-radius: 50%; background: #ff5f57 } .lights i:nth-child(2) { background: #febc2e } .lights i:nth-child(3) { background: #28c840 }
+.phone { position: relative; border-radius: 13.6% / 6.4%; padding: 2.1%; background: linear-gradient(150deg, #5b565c, #1c1a1f 22%, #0c0b0e 60%, #47434a); box-shadow: 0 32px 72px var(--shade), 0 8px 20px var(--shade) }
+.phone img { width: 100%; border-radius: 12% / 5.6% }
+.phone::after { content: ""; position: absolute; left: 50%; top: 2.9%; width: 27%; height: 3.6%; transform: translateX(-50%); border-radius: 99px; background: #000 }
+.stage .phone { position: absolute; right: 0; bottom: 0; width: 23.5%; padding: .5% }
+
+/* Рассказ */
+.part { padding: 128px 0 0 }
+.two { display: grid; grid-template-columns: 1fr min(340px, 40%); gap: clamp(32px, 8vw, 112px); align-items: center }
+.two.flip { grid-template-columns: min(340px, 40%) 1fr } .two.flip .phone { order: -1 }
+.two .phone { width: 100%; justify-self: center }
+.two .say { display: grid; gap: 24px }
+.scale { display: grid; gap: 0; list-style: none; padding: 0; margin-top: 8px }
+.scale li { display: grid; grid-template-columns: 14px 7.5em 1fr; gap: 14px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums }
+.scale li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c) } .scale b { font-weight: 600 } .scale span { color: var(--soft) }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 48px; margin-top: 56px }
+.facts p { color: var(--soft); margin-top: 8px }
+.quiet { padding: 56px clamp(24px, 6vw, 72px); border-radius: 32px; background: var(--pane); border: 1px solid var(--line); display: grid; gap: 20px }
+.quiet .lead { max-width: 52ch }
+
+/* Вопросы */
+.faq { max-width: 760px } .faq h2 { margin-bottom: 32px }
+details { border-top: 1px solid var(--line) } details:last-of-type { border-bottom: 1px solid var(--line) }
+summary { list-style: none; cursor: pointer; padding: 20px 40px 20px 0; font-weight: 600; font-size: 1.125rem; position: relative; transition: opacity .16s var(--ease) }
+summary::-webkit-details-marker { display: none } summary:hover { opacity: .7 }
+summary::after { content: ""; position: absolute; right: 8px; top: 27px; width: 9px; height: 9px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .25s var(--ease) }
+details[open] summary::after { transform: translateY(4px) rotate(225deg) }
+details p { color: var(--soft); padding: 0 40px 24px 0; max-width: 68ch }
+.write { margin-top: 32px; color: var(--soft) }
+
+footer { margin-top: 128px; border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--soft); font-size: .875rem }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between } footer nav { display: flex; gap: 24px }
+
+/* Политика */
+.doc { max-width: 720px; padding: 56px 0 0 } .doc h1 { font-size: clamp(2.5rem, 6vw, 4rem) } .doc .lead { margin-top: 20px; max-width: 44ch }
+.doc h2 { font-size: 1.5rem; margin: 56px 0 12px } .doc h3 { margin: 32px 0 6px } .doc p + p { margin-top: 12px } .doc section p { color: var(--soft) } .doc .lead { color: var(--soft) }
+
+/* Движение: показ при прокрутке и линия, которая рисуется один раз */
+@media (prefers-reduced-motion: no-preference) {
+  .js .show { opacity: 0; transform: translateY(20px); transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i, 0) * 70ms) }
+  .js .show.in { opacity: 1; transform: none }
+  .js .wave path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s var(--ease) .2s forwards }
+  @keyframes draw { to { stroke-dashoffset: 0 } }
+}
+@media (max-width: 760px) {
+  .hero .say { padding: 40px 0 32px } .part { padding-top: 96px } footer { margin-top: 96px }
+  .mac { width: 100% } .stage { padding-bottom: 128px } .stage .phone { width: 38%; right: 4%; padding: .8% }
+  .two, .two.flip { grid-template-columns: 1fr } .two .phone, .two.flip .phone { order: 2; width: min(300px, 78%) }
+  .facts { grid-template-columns: 1fr; gap: 28px; margin-top: 40px } .scale li { grid-template-columns: 14px 6.5em 1fr }
+}
